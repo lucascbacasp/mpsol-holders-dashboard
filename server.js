@@ -5,7 +5,7 @@
 
 import http from 'http';
 import { generateHTML } from './lib/dashboard.js';
-import { fetchAllHolders, fetchMpsolPrice } from './lib/fetcher.js';
+import { fetchAllHolders, fetchMetaPoolMetrics } from './lib/fetcher.js';
 
 const PORT = process.env.PORT || 3000;
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hora
@@ -17,9 +17,9 @@ async function getHTML(force = false) {
   if (!force && cache.html && age < CACHE_TTL_MS) return cache.html;
 
   console.log('  Fetching holders from Helius...');
-  const [holders, price] = await Promise.all([fetchAllHolders(), fetchMpsolPrice()]);
-  console.log(`  ✓ ${holders.length} holders obtenidos — precio mpSOL: $${price ?? 'N/A'}`);
-  cache.html = generateHTML(holders, price);
+  const [holders, metrics] = await Promise.all([fetchAllHolders(), fetchMetaPoolMetrics()]);
+  console.log(`  ✓ ${holders.length} holders — mpSOL $${metrics.mpsolUsdPrice?.toFixed(2) ?? 'N/A'} — APY ${metrics.apy15d ?? 'N/A'}%`);
+  cache.html = generateHTML(holders, metrics);
   cache.ts = Date.now();
   return cache.html;
 }
