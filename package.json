@@ -1,0 +1,14 @@
+{
+  "name": "mpsol-holders-dashboard",
+  "version": "1.0.0",
+  "description": "mpSOL token holders dashboard powered by Helius API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
